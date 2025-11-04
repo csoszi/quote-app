@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Quote App</title>
+  </head>
+  <body>
+    <h1>Random Quote</h1>
+    <p id="quote">Loading...</p>
+    <script src="env-config.js"></script>
+    <script>
+      const API_URL = window.env?.API_URL || "http://localhost:5000/api/quote";
+      fetch(API_URL)
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("quote").innerText = data.quote;
+        })
+        .catch(err => {
+          document.getElementById("quote").innerText = "Error loading quote";
+        });
+    </script>
+  </body>
+</html>
